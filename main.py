@@ -13,11 +13,17 @@ ENTRY = (
 )
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+def write_entry(path: str = "/output/entry.txt") -> str:
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
-    print(ENTRY)
+    return ENTRY
+
+
+def main() -> None:
+    print(write_entry())
 
 
 if __name__ == "__main__":
