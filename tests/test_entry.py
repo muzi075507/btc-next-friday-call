@@ -20,8 +20,18 @@ def test_one_line():
     assert "\n" not in ENTRY.strip()
 
 
+def test_write_entry_roundtrip(tmp_path=None):
+    import tempfile, os
+    from main import write_entry
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "sub", "entry.txt")
+        assert write_entry(p) == ENTRY
+        assert open(p, encoding="utf-8").read() == ENTRY
+
+
 if __name__ == "__main__":
     test_length_within_gate()
     test_single_exact_price()
     test_one_line()
-    print("3 tests OK, entry length:", len(ENTRY))
+    test_write_entry_roundtrip()
+    print("4 tests OK, entry length:", len(ENTRY))
